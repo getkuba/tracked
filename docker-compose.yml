@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DKG_ENDPOINT=${DKG_ENDPOINT:-http://localhost:8900}
+      - DKG_PORT=${DKG_PORT:-8900}
+      - BLOCKCHAIN_NAME=${BLOCKCHAIN_NAME:-otp:20430}
+      - PUBLIC_KEY=${PUBLIC_KEY}
+      - PRIVATE_KEY=${PRIVATE_KEY}
+    env_file:
+      - .env
+    restart: unless-stopped
+    container_name: origintrail-app
