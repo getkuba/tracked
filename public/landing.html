@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veritas - The Truth Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: #1a1410;
+            color: #f4e8d8;
+            overflow-x: hidden;
+        }
+
+        /* Parchment texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.05) 2px, rgba(0,0,0,.05) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,.05) 2px, rgba(0,0,0,.05) 4px);
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        #root {
+            position: relative;
+            z-index: 2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            padding: 40px 0;
+            border-bottom: 3px solid #8b6914;
+            background: linear-gradient(180deg, rgba(26,20,16,0.9) 0%, rgba(26,20,16,0.7) 100%);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 0.1em;
+        }
+
+        .tagline {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #c9a961;
+            font-style: italic;
+            margin-top: 10px;
+            letter-spacing: 0.05em;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background:
+                linear-gradient(rgba(26,20,16,0.85), rgba(26,20,16,0.85)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23654321" width="1200" height="600"/><path fill="%234a3319" d="M0,200 Q300,150 600,200 T1200,200 L1200,600 L0,600 Z"/><circle cx="900" cy="100" r="80" fill="%238b6914" opacity="0.2"/><circle cx="300" cy="400" r="60" fill="%238b6914" opacity="0.2"/></svg>');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '❦';
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            color: #d4af37;
+            opacity: 0.5;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: #d4af37;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: #f4e8d8;
+            margin-bottom: 20px;
+            font-style: italic;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: #d4c5a9;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #8b6914 0%, #d4af37 100%);
+            color: #1a1410;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 4px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 0.05em;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, #d4af37 0%, #f4e8d8 100%);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: linear-gradient(180deg, rgba(26,20,16,1) 0%, rgba(44,35,28,1) 100%);
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '⸎';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #8b6914;
+            font-size: 1.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #c9a961;
+            font-style: italic;
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(139,105,20,0.15) 0%, rgba(212,175,55,0.1) 100%);
+            padding: 40px 30px;
+            border: 2px solid #8b6914;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            font-size: 1.1rem;
+            color: #d4c5a9;
+            line-height: 1.7;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #2c231c 0%, #1a1410 100%);
+            border-top: 3px solid #8b6914;
+            border-bottom: 3px solid #8b6914;
+        }
+
+        .quote {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #f4e8d8;
+            line-height: 1.8;
+            position: relative;
+            padding: 0 60px;
+        }
+
+        .quote::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -20px;
+            font-size: 6rem;
+            color: #8b6914;
+            font-family: 'Cinzel', serif;
+            line-height: 1;
+        }
+
+        .quote::after {
+            content: '"';
+            position: absolute;
+            right: 0;
+            bottom: -60px;
+            font-size: 6rem;
+            color: #8b6914;
+            font-family: 'Cinzel', serif;
+            line-height: 1;
+        }
+
+        .quote-author {
+            margin-top: 50px;
+            font-size: 1.2rem;
+            color: #c9a961;
+            font-style: normal;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 60px 0 30px;
+            background: #1a1410;
+            text-align: center;
+            border-top: 3px solid #8b6914;
+        }
+
+        .footer-content {
+            font-size: 1rem;
+            color: #8b6914;
+            margin-bottom: 20px;
+        }
+
+        .footer-ornament {
+            font-size: 2rem;
+            color: #8b6914;
+            margin-bottom: 20px;
+        }
+
+        /* Decorative elements */
+        .scroll-ornament {
+            text-align: center;
+            font-size: 2rem;
+            color: #8b6914;
+            margin: 40px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+
+            .hero-description {
+                font-size: 1.1rem;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quote {
+                font-size: 1.3rem;
+                padding: 0 40px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; animation-fill-mode: both; opacity: 0; }
+        .stagger-2 { animation-delay: 0.2s; animation-fill-mode: both; opacity: 0; }
+        .stagger-3 { animation-delay: 0.3s; animation-fill-mode: both; opacity: 0; }
+        .stagger-4 { animation-delay: 0.4s; animation-fill-mode: both; opacity: 0; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- React and Babel -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Feature Card Component
+        const FeatureCard = ({ icon, title, description, delay }) => (
+            <div className={`feature-card fade-in-up stagger-${delay}`}>
+                <span className="feature-icon">{icon}</span>
+                <h3 className="feature-title">{title}</h3>
+                <p className="feature-description">{description}</p>
+            </div>
+        );
+
+        // Main App Component
+        const App = () => {
+            const [isVisible, setIsVisible] = useState(false);
+
+            useEffect(() => {
+                setIsVisible(true);
+            }, []);
+
+            const features = [
+                {
+                    icon: "📜",
+                    title: "Immutable Records",
+                    description: "Like the printed word on parchment, truth once recorded cannot be altered. Every piece of knowledge is preserved eternally on the decentralized ledger."
+                },
+                {
+                    icon: "🖋️",
+                    title: "Verified Authorship",
+                    description: "Just as scribes signed their manuscripts, every contribution is cryptographically signed, ensuring authentic attribution and accountability."
+                },
+                {
+                    icon: "🏛️",
+                    title: "Decentralized Archive",
+                    description: "No single monastery holds all knowledge. Our distributed network ensures that truth survives even if individual nodes fall."
+                },
+                {
+                    icon: "⚖️",
+                    title: "Community Consensus",
+                    description: "Truth emerges through scholarly debate. Our consensus mechanisms ensure that knowledge is validated by the collective wisdom of peers."
+                },
+                {
+                    icon: "🔍",
+                    title: "Transparent Provenance",
+                    description: "Trace every fact back to its source. Like marginal notes in ancient texts, the complete history of every truth claim is visible to all."
+                },
+                {
+                    icon: "🌍",
+                    title: "Universal Access",
+                    description: "The printing press democratized knowledge. We continue that mission, making verified truth accessible to all, regardless of station or geography."
+                }
+            ];
+
+            return (
+                <>
+                    {/* Header */}
+                    <header className="header">
+                        <div className="container">
+                            <h1 className="logo">VERITAS</h1>
+                            <p className="tagline">Veritas Numquam Perit • Truth Never Perishes</p>
+                        </div>
+                    </header>
+
+                    {/* Hero Section */}
+                    <section className="hero">
+                        <div className="container">
+                            <h2 className="hero-title fade-in-up stagger-1">
+                                The Printing Press<br/>of the Digital Age
+                            </h2>
+                            <p className="hero-subtitle fade-in-up stagger-2">
+                                Preserving Truth Through Decentralized Knowledge
+                            </p>
+                            <p className="hero-description fade-in-up stagger-3">
+                                In the 15th century, Gutenberg's press liberated knowledge from monastery walls.
+                                Today, we continue that revolution with blockchain technology, ensuring that truth
+                                remains immutable, verifiable, and accessible to all.
+                            </p>
+                            <a href="/app" className="cta-button fade-in-up stagger-4">
+                                Enter the Scriptorium
+                            </a>
+                        </div>
+                    </section>
+
+                    {/* Features Section */}
+                    <section className="features">
+                        <div className="container">
+                            <h2 className="section-title">The Pillars of Truth</h2>
+                            <p className="section-subtitle">
+                                Founded upon the ancient principles of scholarship and enlightenment
+                            </p>
+                            <div className="features-grid">
+                                {features.map((feature, index) => (
+                                    <FeatureCard
+                                        key={index}
+                                        icon={feature.icon}
+                                        title={feature.title}
+                                        description={feature.description}
+                                        delay={(index % 3) + 1}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Scroll Ornament */}
+                    <div className="scroll-ornament">❦ ❦ ❦</div>
+
+                    {/* Quote Section */}
+                    <section className="quote-section">
+                        <div className="container">
+                            <blockquote className="quote">
+                                The truth is like a lion; you don't have to defend it.
+                                Let it loose; it will defend itself.
+                                <p className="quote-author">— Augustine of Hippo</p>
+                            </blockquote>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="footer">
+                        <div className="container">
+                            <div className="footer-ornament">⸎</div>
+                            <div className="footer-content">
+                                Built upon the OriginTrail Decentralized Knowledge Graph
+                            </div>
+                            <div className="footer-content">
+                                Anno Domini MMXXVI
+                            </div>
+                        </div>
+                    </footer>
+                </>
+            );
+        };
+
+        // Render the app
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
